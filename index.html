@@ -1,0 +1,1805 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Pflegeassessment & Diagnostik – Quiz</title>
+
+    <style>
+        /* =========================
+           BASIS
+        ========================= */
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            background: #f1f5f9;
+            color: #1e293b;
+            font-family: Arial, Helvetica, sans-serif;
+            padding: 20px;
+        }
+
+        button,
+        textarea {
+            font-family: inherit;
+        }
+
+        button {
+            cursor: pointer;
+        }
+
+
+        /* =========================
+           LAYOUT
+        ========================= */
+
+        .container {
+            width: 100%;
+            max-width: 850px;
+            margin: 0 auto;
+        }
+
+
+        /* =========================
+           HEADER
+        ========================= */
+
+        .header {
+            background: #115e59;
+            color: white;
+            padding: 24px;
+            border-radius: 18px;
+            box-shadow: 0 8px 25px rgba(15, 23, 42, 0.12);
+
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .header h1 {
+            margin: 0;
+            font-size: 25px;
+            line-height: 1.3;
+        }
+
+        .header p {
+            margin: 6px 0 0;
+            color: #99f6e4;
+            font-size: 14px;
+        }
+
+        .progress-text {
+            white-space: nowrap;
+            background: #0f766e;
+            color: #ccfbf1;
+            border: 1px solid #14b8a6;
+            padding: 8px 13px;
+            border-radius: 999px;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+
+        /* =========================
+           PROGRESS BAR
+        ========================= */
+
+        .progress-container {
+            height: 10px;
+            background: #cbd5e1;
+            border-radius: 999px;
+            margin: 16px 0 20px;
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            height: 100%;
+            width: 0%;
+            background: #0d9488;
+            border-radius: 999px;
+
+            transition:
+                width 0.35s ease;
+        }
+
+
+        /* =========================
+           CARD
+        ========================= */
+
+        .card {
+            background: white;
+            border: 1px solid #e2e8f0;
+            border-radius: 18px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+
+            transition:
+                opacity 0.2s ease,
+                transform 0.2s ease;
+        }
+
+        .card-changing {
+            opacity: 0;
+            transform: translateY(8px);
+        }
+
+
+        /* =========================
+           TOPIC
+        ========================= */
+
+        .top-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .topic {
+            display: inline-block;
+            background: #ccfbf1;
+            color: #115e59;
+            padding: 7px 12px;
+            border-radius: 7px;
+            font-size: 11px;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 0.7px;
+        }
+
+        .hint-button {
+            background: transparent;
+            border: none;
+            color: #d97706;
+            text-decoration: underline;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        .hint-button:hover {
+            color: #92400e;
+        }
+
+
+        /* =========================
+           HINT
+        ========================= */
+
+        .hint {
+            display: none;
+            background: #fffbeb;
+            border-left: 4px solid #f59e0b;
+            color: #78350f;
+            padding: 12px;
+            border-radius: 7px;
+            margin-bottom: 18px;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        .hint.visible {
+            display: block;
+        }
+
+
+        /* =========================
+           QUESTION
+        ========================= */
+
+        .question {
+            margin: 0 0 22px;
+            color: #0f172a;
+            font-size: 22px;
+            line-height: 1.45;
+        }
+
+
+        /* =========================
+           TEXTAREA
+        ========================= */
+
+        .label {
+            display: block;
+            margin-bottom: 8px;
+            color: #64748b;
+            font-size: 12px;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 0.7px;
+        }
+
+        textarea {
+            display: block;
+            width: 100%;
+            min-height: 150px;
+            resize: vertical;
+
+            border: 1px solid #cbd5e1;
+            border-radius: 12px;
+            padding: 14px;
+
+            font-size: 15px;
+            line-height: 1.5;
+
+            outline: none;
+
+            transition:
+                border-color 0.15s ease,
+                box-shadow 0.15s ease;
+        }
+
+        textarea:focus {
+            border-color: #0d9488;
+            box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.15);
+        }
+
+        textarea:disabled {
+            background: #f8fafc;
+            color: #475569;
+        }
+
+
+        /* =========================
+           BUTTONS
+        ========================= */
+
+        .main-button {
+            width: 100%;
+            border: none;
+            border-radius: 12px;
+            padding: 14px 18px;
+
+            background: #0d9488;
+            color: white;
+
+            font-size: 15px;
+            font-weight: bold;
+
+            box-shadow: 0 5px 12px rgba(13, 148, 136, 0.2);
+
+            transition:
+                background 0.15s ease,
+                transform 0.1s ease;
+        }
+
+        .main-button:hover {
+            background: #0f766e;
+        }
+
+        .main-button:active {
+            transform: scale(0.99);
+        }
+
+        .dark-button {
+            background: #0f172a;
+        }
+
+        .dark-button:hover {
+            background: #1e293b;
+        }
+
+
+        /* =========================
+           FEEDBACK
+        ========================= */
+
+        .feedback {
+            display: none;
+            margin-top: 25px;
+            padding-top: 25px;
+            border-top: 1px solid #e2e8f0;
+        }
+
+        .feedback.visible {
+            display: block;
+        }
+
+        .solution {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 18px;
+            margin-bottom: 22px;
+        }
+
+        .solution-title {
+            color: #64748b;
+            font-size: 11px;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 0.7px;
+            margin-bottom: 10px;
+        }
+
+        .solution-text {
+            margin: 0;
+            color: #1e293b;
+            font-size: 15px;
+            line-height: 1.6;
+        }
+
+        .keywords {
+            border-top: 1px solid #e2e8f0;
+            margin-top: 14px;
+            padding-top: 12px;
+            font-size: 12px;
+            color: #64748b;
+            line-height: 1.6;
+        }
+
+        .keywords strong {
+            color: #334155;
+        }
+
+
+        /* =========================
+           RATING
+        ========================= */
+
+        .rating-title {
+            text-align: center;
+            color: #475569;
+            font-size: 12px;
+            font-weight: bold;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+        }
+
+        .rating-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .rating-button {
+            border-radius: 10px;
+            padding: 11px 8px;
+            font-size: 13px;
+            font-weight: bold;
+            border: 1px solid;
+            transition: transform 0.1s ease;
+        }
+
+        .rating-button:hover {
+            transform: translateY(-1px);
+        }
+
+        .correct {
+            background: #d1fae5;
+            color: #065f46;
+            border-color: #6ee7b7;
+        }
+
+        .partial {
+            background: #fef3c7;
+            color: #92400e;
+            border-color: #fcd34d;
+        }
+
+        .wrong {
+            background: #ffe4e6;
+            color: #9f1239;
+            border-color: #fda4af;
+        }
+
+
+        /* =========================
+           SUMMARY
+        ========================= */
+
+        .summary {
+            display: none;
+            text-align: center;
+        }
+
+        .summary.visible {
+            display: block;
+        }
+
+        .trophy {
+            width: 70px;
+            height: 70px;
+            margin: 0 auto 15px;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            background: #ccfbf1;
+            color: #0f766e;
+
+            border-radius: 50%;
+
+            font-size: 30px;
+        }
+
+        .summary h2 {
+            margin: 0 0 8px;
+            color: #0f172a;
+            font-size: 26px;
+        }
+
+        .summary-intro {
+            color: #64748b;
+            font-size: 14px;
+            margin-bottom: 25px;
+        }
+
+
+        /* =========================
+           STATISTICS
+        ========================= */
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            margin-bottom: 25px;
+        }
+
+        .stat {
+            padding: 18px 10px;
+            border-radius: 12px;
+            border: 1px solid;
+        }
+
+        .stat-number {
+            display: block;
+            font-size: 28px;
+            font-weight: bold;
+        }
+
+        .stat-label {
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .stat-green {
+            background: #ecfdf5;
+            border-color: #a7f3d0;
+            color: #047857;
+        }
+
+        .stat-yellow {
+            background: #fffbeb;
+            border-color: #fde68a;
+            color: #b45309;
+        }
+
+        .stat-red {
+            background: #fff1f2;
+            border-color: #fecdd3;
+            color: #be123c;
+        }
+
+
+        /* =========================
+           DETAILS
+        ========================= */
+
+        .summary-details {
+            text-align: left;
+            max-height: 500px;
+            overflow-y: auto;
+            margin-bottom: 25px;
+            padding-right: 4px;
+        }
+
+        .detail {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 16px;
+            margin-bottom: 12px;
+            font-size: 14px;
+        }
+
+        .detail-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+
+        .detail-topic {
+            font-weight: bold;
+            color: #334155;
+        }
+
+        .badge {
+            padding: 5px 8px;
+            border-radius: 6px;
+            border: 1px solid;
+            font-size: 11px;
+            font-weight: bold;
+            white-space: nowrap;
+        }
+
+        .detail-question {
+            color: #0f172a;
+            font-weight: bold;
+            line-height: 1.5;
+            margin-bottom: 10px;
+        }
+
+        .answer-box,
+        .model-box {
+            padding: 12px;
+            border-radius: 8px;
+            margin-top: 8px;
+        }
+
+        .answer-box {
+            background: white;
+            border: 1px solid #e2e8f0;
+        }
+
+        .model-box {
+            background: #f0fdfa;
+            border: 1px solid #ccfbf1;
+        }
+
+        .box-title {
+            display: block;
+            font-size: 11px;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .answer-box .box-title {
+            color: #64748b;
+        }
+
+        .model-box .box-title {
+            color: #0f766e;
+        }
+
+        .answer-text,
+        .model-text {
+            margin: 0;
+            line-height: 1.5;
+            white-space: pre-wrap;
+        }
+
+
+        /* =========================
+           FOOTER
+        ========================= */
+
+        footer {
+            max-width: 850px;
+            margin: 20px auto 0;
+            text-align: center;
+            color: #94a3b8;
+            font-size: 11px;
+        }
+
+
+        /* =========================
+           HIDDEN
+        ========================= */
+
+        .hidden {
+            display: none !important;
+        }
+
+
+        /* =========================
+           MOBILE
+        ========================= */
+
+        @media (max-width: 600px) {
+
+            body {
+                padding: 12px;
+            }
+
+            .header {
+                padding: 18px;
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .header h1 {
+                font-size: 20px;
+            }
+
+            .progress-text {
+                align-self: flex-end;
+            }
+
+            .card {
+                padding: 20px;
+            }
+
+            .question {
+                font-size: 19px;
+            }
+
+            .rating-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .stats {
+                grid-template-columns: 1fr;
+            }
+
+            .top-row {
+                align-items: flex-start;
+            }
+        }
+    </style>
+</head>
+
+
+<body>
+
+<div class="container">
+
+    <!-- =========================
+         HEADER
+    ========================== -->
+
+    <header class="header">
+
+        <div>
+            <h1>
+                Pflegeassessment & Diagnostik
+            </h1>
+
+            <p>
+                Offenes Antwort-Quiz zum Selbsteingeben
+            </p>
+        </div>
+
+        <div class="progress-text">
+            Fortschritt:
+            <span id="current-q">1</span>
+            /
+            <span id="total-q">14</span>
+        </div>
+
+    </header>
+
+
+    <!-- PROGRESS -->
+
+    <div class="progress-container">
+        <div
+            id="progress-bar"
+            class="progress-bar"
+        ></div>
+    </div>
+
+
+    <!-- =========================
+         QUIZ
+    ========================== -->
+
+    <section
+        id="quiz-card"
+        class="card"
+    >
+
+        <div class="top-row">
+
+            <span
+                id="tag-badge"
+                class="topic"
+            >
+                Thema
+            </span>
+
+            <button
+                id="hint-btn"
+                class="hint-button"
+                type="button"
+                onclick="toggleHint()"
+            >
+                💡 Hinweis anzeigen
+            </button>
+
+        </div>
+
+
+        <!-- HINT -->
+
+        <div
+            id="hint-box"
+            class="hint"
+        >
+            <strong>Hinweis:</strong>
+            <span id="hint-text"></span>
+        </div>
+
+
+        <!-- QUESTION -->
+
+        <h2
+            id="question-text"
+            class="question"
+        >
+            Frage wird geladen...
+        </h2>
+
+
+        <!-- ANSWER -->
+
+        <label
+            class="label"
+            for="user-answer"
+        >
+            Deine Antwort (Freitext):
+        </label>
+
+        <textarea
+            id="user-answer"
+            rows="5"
+            placeholder="Schreibe deine Antwort hier auf Deutsch..."
+            spellcheck="true"
+        ></textarea>
+
+
+        <br>
+
+
+        <!-- CHECK BUTTON -->
+
+        <button
+            id="submit-btn"
+            class="main-button"
+            type="button"
+            onclick="checkAnswer()"
+        >
+            Antwort überprüfen & Musterlösung anzeigen
+        </button>
+
+
+        <!-- =========================
+             FEEDBACK
+        ========================== -->
+
+        <div
+            id="feedback-section"
+            class="feedback"
+        >
+
+            <div class="solution">
+
+                <div class="solution-title">
+                    Musterlösung / Schlüsselkonzept
+                </div>
+
+                <p
+                    id="model-answer"
+                    class="solution-text"
+                ></p>
+
+                <div class="keywords">
+
+                    <strong>
+                        Wichtige Schlüsselwörter:
+                    </strong>
+
+                    <span id="keywords-list"></span>
+
+                </div>
+
+            </div>
+
+
+            <!-- RATING -->
+
+            <div class="rating-title">
+                Wie gut entsprach deine Antwort der Musterlösung?
+            </div>
+
+            <div class="rating-grid">
+
+                <button
+                    class="rating-button correct"
+                    type="button"
+                    onclick="rateSelf('correct')"
+                >
+                    ✅ Richtig
+                </button>
+
+                <button
+                    class="rating-button partial"
+                    type="button"
+                    onclick="rateSelf('partial')"
+                >
+                    🟡 Teilweise
+                </button>
+
+                <button
+                    class="rating-button wrong"
+                    type="button"
+                    onclick="rateSelf('wrong')"
+                >
+                    ❌ Nicht gewusst
+                </button>
+
+            </div>
+
+
+            <!-- NEXT -->
+
+            <button
+                id="next-btn"
+                class="main-button dark-button"
+                type="button"
+                onclick="nextQuestion()"
+            >
+                Nächste Frage ➔
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================
+         SUMMARY
+    ========================== -->
+
+    <section
+        id="summary-card"
+        class="card summary"
+    >
+
+        <div class="trophy">
+            🏆
+        </div>
+
+        <h2>
+            Quiz abgeschlossen!
+        </h2>
+
+        <p class="summary-intro">
+            Hier ist deine Auswertung für das Pflegeassessment-Quiz.
+        </p>
+
+
+        <!-- STATISTICS -->
+
+        <div class="stats">
+
+            <div class="stat stat-green">
+
+                <span
+                    id="stat-correct"
+                    class="stat-number"
+                >
+                    0
+                </span>
+
+                <span class="stat-label">
+                    Gewusst
+                </span>
+
+            </div>
+
+
+            <div class="stat stat-yellow">
+
+                <span
+                    id="stat-partial"
+                    class="stat-number"
+                >
+                    0
+                </span>
+
+                <span class="stat-label">
+                    Teilweise
+                </span>
+
+            </div>
+
+
+            <div class="stat stat-red">
+
+                <span
+                    id="stat-wrong"
+                    class="stat-number"
+                >
+                    0
+                </span>
+
+                <span class="stat-label">
+                    Lernbedarf
+                </span>
+
+            </div>
+
+        </div>
+
+
+        <!-- DETAILS -->
+
+        <div
+            id="summary-details"
+            class="summary-details"
+        ></div>
+
+
+        <!-- RESTART -->
+
+        <button
+            class="main-button"
+            type="button"
+            onclick="restartQuiz()"
+        >
+            🔄 Quiz neustarten
+        </button>
+
+    </section>
+
+</div>
+
+
+<footer>
+    Pflegeassessment & Diagnostik • Interaktiver Fragenkatalog
+</footer>
+
+
+<script>
+
+/* =========================================================
+   FRAGEN
+========================================================= */
+
+const questionsData = [
+
+    {
+        topic: "Pflegeassessment",
+
+        question:
+            "Was versteht man unter einem Pflegeassessment und was ist sein Hauptzweck?",
+
+        hint:
+            "Denke an die systematische Erfassung des Pflegebedarfs vor Beginn der Pflegeplanung.",
+
+        keywords: [
+            "systematische",
+            "Einschätzung",
+            "Erhebung",
+            "Pflegebedarf",
+            "Planung"
+        ],
+
+        modelAnswer:
+            "Ein Pflegeassessment ist die systematische Einschätzung und Erhebung des Pflegebedarfs, der Fähigkeiten, Einschränkungen und Probleme eines Patienten zur gezielten Pflegeplanung."
+    },
+
+
+    {
+        topic: "Basis- & Fokusassessment",
+
+        question:
+            "Was unterscheidet ein Basisassessment von einem Fokusassessment?",
+
+        hint:
+            "Eines verschafft den Überblick bei der Aufnahme, das andere untersucht ein spezielles Problem genauer.",
+
+        keywords: [
+            "Gesamtzustand",
+            "Aufnahme",
+            "Überblick",
+            "spezifisch",
+            "Vertiefung",
+            "Problem"
+        ],
+
+        modelAnswer:
+            "Das Basisassessment erhebt den Gesamtzustand des Patienten bei der Aufnahme und gibt einen Überblick. Das Fokusassessment konzentriert sich vertieft auf ein konkretes Pflegeproblem, zum Beispiel Schmerzen oder Sturzrisiko."
+    },
+
+
+    {
+        topic: "Subjektive & Objektive Daten",
+
+        question:
+            "Erkläre den Unterschied zwischen subjektiven und objektiven Daten in der Pflege und nenne jeweils ein Beispiel.",
+
+        hint:
+            "Subjektiv = Empfinden oder Aussage des Patienten. Objektiv = messbar oder beobachtbar.",
+
+        keywords: [
+            "Aussage",
+            "Empfinden",
+            "Schmerz",
+            "messbar",
+            "Vitalwerte",
+            "Beobachtung"
+        ],
+
+        modelAnswer:
+            "Subjektive Daten sind persönliche Aussagen und Empfindungen des Patienten, zum Beispiel: „Ich habe starke Schmerzen.“ Objektive Daten sind von außen mess- oder beobachtbare Werte, zum Beispiel Blutdruck 120/80 mmHg oder Temperatur 38,5 °C."
+    },
+
+
+    {
+        topic: "Pflegeanamnese",
+
+        question:
+            "Was beinhaltet die Pflegeanamnese und wann wird sie im Pflegeprozess durchgeführt?",
+
+        hint:
+            "Denke an Vorgeschichte, Gewohnheiten, Ressourcen und Wünsche beim Erstgespräch.",
+
+        keywords: [
+            "Informationssammlung",
+            "Vorgeschichte",
+            "Lebensgewohnheiten",
+            "Beginn",
+            "Aufnahme"
+        ],
+
+        modelAnswer:
+            "Die Pflegeanamnese ist ein Erstgespräch zur Informationssammlung über Vorgeschichte, Gewohnheiten, Ressourcen, Bedürfnisse und Wünsche des Patienten. Sie erfolgt insbesondere zu Beginn des Pflegeprozesses bzw. bei der Aufnahme."
+    },
+
+
+    {
+        topic: "Eigen- & Fremdanamnese",
+
+        question:
+            "Wann spricht man von einer Fremdanamnese und in welchen Situationen wird sie angewendet?",
+
+        hint:
+            "Sie wird verwendet, wenn der Patient selbst keine ausreichende Auskunft geben kann.",
+
+        keywords: [
+            "Angehörige",
+            "Dritte",
+            "nicht auskunftsfähig",
+            "Bewusstlosigkeit",
+            "Verwirrtheit",
+            "Demenz"
+        ],
+
+        modelAnswer:
+            "Eine Fremdanamnese liegt vor, wenn Informationen nicht vom Patienten selbst, sondern beispielsweise von Angehörigen, Betreuungspersonen oder Vorberichten erhoben werden. Sie wird eingesetzt, wenn der Patient nicht oder nicht ausreichend auskunftsfähig ist, zum Beispiel bei Bewusstlosigkeit, Verwirrtheit oder Demenz."
+    },
+
+
+    {
+        topic: "Informationsquellen",
+
+        question:
+            "Welche primären und sekundären Informationsquellen stehen bei der Patientenaufnahme zur Verfügung?",
+
+        hint:
+            "Primär = direkte Information vom Patienten. Sekundär = Informationen von anderen Personen oder Unterlagen.",
+
+        keywords: [
+            "Patient",
+            "Angehörige",
+            "Arztbrief",
+            "Pflegebericht",
+            "Vorbefunde"
+        ],
+
+        modelAnswer:
+            "Die primäre Informationsquelle ist der Patient selbst. Sekundäre Informationsquellen sind beispielsweise Angehörige, Betreuungspersonen, Arztbriefe, Pflegeberichte, Vorbefunde oder Informationen anderer Berufsgruppen."
+    },
+
+
+    {
+        topic: "Unterlagen bei Aufnahme",
+
+        question:
+            "Welche wichtigen Unterlagen sollte ein Patient bei der Krankenhausaufnahme mitbringen?",
+
+        hint:
+            "Denke an Identifikation, medizinische Informationen, Medikamente und rechtliche Dokumente.",
+
+        keywords: [
+            "Medikationsplan",
+            "Krankenkassenkarte",
+            "Personalausweis",
+            "Arztbriefe",
+            "Patientenverfügung",
+            "Hilfsmittel"
+        ],
+
+        modelAnswer:
+            "Wichtige Unterlagen können beispielsweise Personalausweis, Krankenkassenkarte, Medikationsplan, Arztbriefe und Vorbefunde, Patientenverfügung oder Vollmachten sowie gegebenenfalls der Impfpass sein. Persönliche Hilfsmittel wie Brille oder Hörgerät sollten ebenfalls mitgebracht werden."
+    },
+
+
+    {
+        topic: "Strukturiert vs. Unstrukturiert",
+
+        question:
+            "Was ist der Unterschied zwischen einem strukturierten und einem unstrukturierten Assessment?",
+
+        hint:
+            "Strukturiert = feste Vorgaben. Unstrukturiert = offenes Gespräch ohne festes Raster.",
+
+        keywords: [
+            "standardisiert",
+            "Raster",
+            "Bogen",
+            "frei",
+            "Gespräch",
+            "ohne Vorgabe"
+        ],
+
+        modelAnswer:
+            "Ein strukturiertes Assessment verwendet vorgegebene, standardisierte Bögen oder Skalen. Ein unstrukturiertes Assessment erfolgt als freies, offenes Gespräch ohne starres Rasterschema."
+    },
+
+
+    {
+        topic: "Validität & Reliabilität",
+
+        question:
+            "Was bedeuten die Begriffe Validität und Reliabilität bezogen auf ein Assessment-Instrument?",
+
+        hint:
+            "Validität = Misst das Instrument das Richtige? Reliabilität = Ist die Messung zuverlässig?",
+
+        keywords: [
+            "Gültigkeit",
+            "misst was es soll",
+            "Zuverlässigkeit",
+            "Messgenauigkeit",
+            "Wiederholbarkeit"
+        ],
+
+        modelAnswer:
+            "Validität bedeutet, dass ein Assessment-Instrument tatsächlich das misst, was es messen soll. Reliabilität bedeutet, dass das Instrument zuverlässig misst und unter gleichen Bedingungen bei wiederholter Anwendung möglichst gleiche Ergebnisse liefert."
+    },
+
+
+    {
+        topic: "Assessment-Instrumente",
+
+        question:
+            "Was versteht man unter einem Assessment-Instrument und nenne ein konkretes Beispiel aus der Praxis.",
+
+        hint:
+            "Denke an standardisierte Skalen zur Einschätzung von Risiken oder Fähigkeiten.",
+
+        keywords: [
+            "standardisiert",
+            "Skala",
+            "Messwerkzeug",
+            "Braden-Skala",
+            "NRS",
+            "Barthel-Index"
+        ],
+
+        modelAnswer:
+            "Ein Assessment-Instrument ist ein standardisiertes Einschätzungs- oder Messinstrument zur systematischen Beurteilung bestimmter Zustände, Risiken oder Fähigkeiten. Beispiele sind die Braden-Skala zur Einschätzung des Dekubitusrisikos, die NRS zur Schmerzeinschätzung oder der Barthel-Index zur Beurteilung der Selbstständigkeit."
+    },
+
+
+    {
+        topic: "NANDA-I",
+
+        question:
+            "Was ist NANDA-I und welche Bedeutung hat dieses System für die Pflegepraxis?",
+
+        hint:
+            "Es handelt sich um eine internationale Klassifikation von Pflegediagnosen.",
+
+        keywords: [
+            "Klassifikation",
+            "Standardisierung",
+            "Pflegediagnosen",
+            "Fachsprache",
+            "Eindeutigkeit"
+        ],
+
+        modelAnswer:
+            "NANDA International (NANDA-I) ist ein Klassifikationssystem für Pflegediagnosen. Es unterstützt eine einheitliche und standardisierte pflegerische Fachsprache und hilft dabei, Pflegephänomene und pflegerische Probleme eindeutig zu beschreiben."
+    },
+
+
+    {
+        topic: "Pflegediagnose",
+
+        question:
+            "Was ist eine Pflegediagnose und wie baut sich die PES-Struktur auf?",
+
+        hint:
+            "P = Problem, E = Etiologie bzw. Einflussfaktor, S = Symptome bzw. Kennzeichen.",
+
+        keywords: [
+            "Reaktion",
+            "Gesundheitsproblem",
+            "Problem",
+            "Einflussfaktor",
+            "Ursache",
+            "Symptom"
+        ],
+
+        modelAnswer:
+            "Eine Pflegediagnose ist eine klinische Beurteilung der Reaktionen eines Menschen auf aktuelle oder potenzielle Gesundheitsprobleme. Die PES-Struktur besteht aus P = Problem, E = Etiologie bzw. Einflussfaktor und S = Symptome bzw. Kennzeichen."
+    },
+
+
+    {
+        topic: "Pflegeproblem",
+
+        question:
+            "Wie unterscheidet sich ein Pflegeproblem von einer medizinischen Diagnose?",
+
+        hint:
+            "Medizinische Diagnose = Krankheit. Pflegeproblem = Auswirkungen der Situation auf den Menschen und seine Selbstständigkeit.",
+
+        keywords: [
+            "Medizin",
+            "Krankheit",
+            "Pflege",
+            "Auswirkung",
+            "Alltag",
+            "Bewältigung",
+            "Einschränkung"
+        ],
+
+        modelAnswer:
+            "Eine medizinische Diagnose beschreibt eine Krankheit oder Pathologie, zum Beispiel einen Apoplex. Ein Pflegeproblem beschreibt dagegen konkrete Auswirkungen auf die Selbstständigkeit, den Alltag oder das Wohlbefinden, zum Beispiel ein Selbstversorgungsdefizit."
+    },
+
+
+    {
+        topic: "Ressourcen",
+
+        question:
+            "Warum müssen die Ressourcen des Patienten im Assessment unbedingt erfasst werden?",
+
+        hint:
+            "Ressourcen sind vorhandene Fähigkeiten, Stärken und Unterstützungsmöglichkeiten.",
+
+        keywords: [
+            "Fähigkeiten",
+            "Stärken",
+            "Förderung",
+            "Selbstständigkeit",
+            "Potenzial",
+            "Einbeziehung"
+        ],
+
+        modelAnswer:
+            "Ressourcen sind erhaltene körperliche, geistige, psychische oder soziale Fähigkeiten und Stärken eines Patienten. Sie sollen im Pflegeprozess berücksichtigt und genutzt werden, um Selbstständigkeit zu erhalten oder zu fördern und Pflegeprobleme gezielt zu bewältigen."
+    }
+
+];
+
+
+/* =========================================================
+   VARIABLEN
+========================================================= */
+
+let currentQuestionIndex = 0;
+
+let userResponses = [];
+
+
+/* =========================================================
+   FRAGE LADEN
+========================================================= */
+
+function loadQuestion() {
+
+    const question = questionsData[currentQuestionIndex];
+
+    const total = questionsData.length;
+
+    const current = currentQuestionIndex + 1;
+
+    const progress = (current / total) * 100;
+
+
+    document.getElementById("current-q").textContent =
+        current;
+
+    document.getElementById("total-q").textContent =
+        total;
+
+    document.getElementById("progress-bar").style.width =
+        progress + "%";
+
+
+    document.getElementById("tag-badge").textContent =
+        question.topic;
+
+    document.getElementById("question-text").textContent =
+        question.question;
+
+    document.getElementById("hint-text").textContent =
+        question.hint;
+
+
+    document.getElementById("hint-box")
+        .classList.remove("visible");
+
+
+    document.getElementById("hint-btn").textContent =
+        "💡 Hinweis anzeigen";
+
+
+    const textarea =
+        document.getElementById("user-answer");
+
+    textarea.value = "";
+
+    textarea.disabled = false;
+
+
+    document.getElementById("submit-btn")
+        .classList.remove("hidden");
+
+
+    document.getElementById("feedback-section")
+        .classList.remove("visible");
+
+}
+
+
+/* =========================================================
+   HINWEIS
+========================================================= */
+
+function toggleHint() {
+
+    const hint =
+        document.getElementById("hint-box");
+
+    const button =
+        document.getElementById("hint-btn");
+
+
+    const visible =
+        hint.classList.toggle("visible");
+
+
+    if (visible) {
+
+        button.textContent =
+            "💡 Hinweis ausblenden";
+
+    } else {
+
+        button.textContent =
+            "💡 Hinweis anzeigen";
+
+    }
+
+}
+
+
+/* =========================================================
+   ANTWORT ÜBERPRÜFEN
+========================================================= */
+
+function checkAnswer() {
+
+    const textarea =
+        document.getElementById("user-answer");
+
+    const userText =
+        textarea.value.trim();
+
+
+    if (userText.length === 0) {
+
+        alert("Bitte gib zuerst deine Antwort ein.");
+
+        textarea.focus();
+
+        return;
+    }
+
+
+    const question =
+        questionsData[currentQuestionIndex];
+
+
+    textarea.disabled = true;
+
+
+    document.getElementById("submit-btn")
+        .classList.add("hidden");
+
+
+    document.getElementById("model-answer")
+        .textContent =
+        question.modelAnswer;
+
+
+    document.getElementById("keywords-list")
+        .textContent =
+        question.keywords.join(", ");
+
+
+    document.getElementById("feedback-section")
+        .classList.add("visible");
+
+}
+
+
+/* =========================================================
+   SELBSTBEWERTUNG
+========================================================= */
+
+function rateSelf(rating) {
+
+    const textarea =
+        document.getElementById("user-answer");
+
+
+    const userText =
+        textarea.value.trim();
+
+
+    userResponses[currentQuestionIndex] = {
+
+        question:
+            questionsData[currentQuestionIndex].question,
+
+        topic:
+            questionsData[currentQuestionIndex].topic,
+
+        userText:
+            userText,
+
+        modelAnswer:
+            questionsData[currentQuestionIndex].modelAnswer,
+
+        rating:
+            rating
+
+    };
+
+
+    nextQuestion();
+
+}
+
+
+/* =========================================================
+   NÄCHSTE FRAGE
+========================================================= */
+
+function nextQuestion() {
+
+    const card =
+        document.getElementById("quiz-card");
+
+
+    card.classList.add("card-changing");
+
+
+    setTimeout(function() {
+
+        if (
+            currentQuestionIndex <
+            questionsData.length - 1
+        ) {
+
+            currentQuestionIndex++;
+
+            loadQuestion();
+
+            card.classList.remove("card-changing");
+
+        } else {
+
+            showSummary();
+
+            card.classList.remove("card-changing");
+
+        }
+
+    }, 200);
+
+}
+
+
+/* =========================================================
+   ABSCHLUSS
+========================================================= */
+
+function showSummary() {
+
+    document.getElementById("quiz-card")
+        .classList.add("hidden");
+
+
+    document.getElementById("summary-card")
+        .classList.add("visible");
+
+
+    let correct = 0;
+
+    let partial = 0;
+
+    let wrong = 0;
+
+
+    const container =
+        document.getElementById("summary-details");
+
+
+    container.innerHTML = "";
+
+
+    userResponses.forEach(function(response, index) {
+
+
+        let badgeClass = "";
+
+        let badgeText = "";
+
+
+        if (response.rating === "correct") {
+
+            correct++;
+
+            badgeClass =
+                "correct";
+
+            badgeText =
+                "✅ Gewusst";
+
+        }
+
+        else if (response.rating === "partial") {
+
+            partial++;
+
+            badgeClass =
+                "partial";
+
+            badgeText =
+                "🟡 Teilweise";
+
+        }
+
+        else {
+
+            wrong++;
+
+            badgeClass =
+                "wrong";
+
+            badgeText =
+                "❌ Lernbedarf";
+
+        }
+
+
+        /* Detail */
+
+        const detail =
+            document.createElement("div");
+
+        detail.className =
+            "detail";
+
+
+        /* Header */
+
+        const header =
+            document.createElement("div");
+
+        header.className =
+            "detail-header";
+
+
+        const topic =
+            document.createElement("span");
+
+        topic.className =
+            "detail-topic";
+
+        topic.textContent =
+            "Frage " +
+            (index + 1) +
+            ": " +
+            response.topic;
+
+
+        const badge =
+            document.createElement("span");
+
+        badge.className =
+            "badge " +
+            badgeClass;
+
+        badge.textContent =
+            badgeText;
+
+
+        header.appendChild(topic);
+
+        header.appendChild(badge);
+
+
+        /* Question */
+
+        const question =
+            document.createElement("div");
+
+        question.className =
+            "detail-question";
+
+        question.textContent =
+            response.question;
+
+
+        /* User answer */
+
+        const answerBox =
+            document.createElement("div");
+
+        answerBox.className =
+            "answer-box";
+
+
+        const answerTitle =
+            document.createElement("span");
+
+        answerTitle.className =
+            "box-title";
+
+        answerTitle.textContent =
+            "Deine Antwort:";
+
+
+        const answerText =
+            document.createElement("p");
+
+        answerText.className =
+            "answer-text";
+
+        answerText.textContent =
+            response.userText ||
+            "Keine Antwort eingegeben";
+
+
+        answerBox.appendChild(answerTitle);
+
+        answerBox.appendChild(answerText);
+
+
+        /* Model answer */
+
+        const modelBox =
+            document.createElement("div");
+
+        modelBox.className =
+            "model-box";
+
+
+        const modelTitle =
+            document.createElement("span");
+
+        modelTitle.className =
+            "box-title";
+
+        modelTitle.textContent =
+            "Musterlösung:";
+
+
+        const modelText =
+            document.createElement("p");
+
+        modelText.className =
+            "model-text";
+
+        modelText.textContent =
+            response.modelAnswer;
+
+
+        modelBox.appendChild(modelTitle);
+
+        modelBox.appendChild(modelText);
+
+
+        /* Zusammenbauen */
+
+        detail.appendChild(header);
+
+        detail.appendChild(question);
+
+        detail.appendChild(answerBox);
+
+        detail.appendChild(modelBox);
+
+
+        container.appendChild(detail);
+
+    });
+
+
+    /* Statistik */
+
+    document.getElementById("stat-correct")
+        .textContent = correct;
+
+    document.getElementById("stat-partial")
+        .textContent = partial;
+
+    document.getElementById("stat-wrong")
+        .textContent = wrong;
+
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+
+}
+
+
+/* =========================================================
+   NEUSTART
+========================================================= */
+
+function restartQuiz() {
+
+    currentQuestionIndex = 0;
+
+    userResponses = [];
+
+
+    document.getElementById("summary-card")
+        .classList.remove("visible");
+
+
+    document.getElementById("quiz-card")
+        .classList.remove("hidden");
+
+
+    loadQuestion();
+
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+
+}
+
+
+/* =========================================================
+   START
+========================================================= */
+
+document.addEventListener(
+    "DOMContentLoaded",
+    function() {
+
+        document.getElementById("total-q")
+            .textContent =
+            questionsData.length;
+
+        loadQuestion();
+
+    }
+);
+
+</script>
+
+</body>
+</html>
